@@ -1,22 +1,108 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Snow globe: Forchheim im Schnee</title>
+    <meta
+      name="description"
+      content="A snowstorm clears to reveal a glass snow globe with the old town of Forchheim in Upper Franconia as a model-railway miniature. A divine hand grabs it so you can shake it."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Snow globe: Forchheim im Schnee" />
+    <meta
+      property="og:description"
+      content="Forchheim's old town as a miniature in a snow globe: children build a snowman and go sledging, a little train runs round. Grab it with a divine hand and shake it."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0b1230;
+        color: #f6ecd6;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      #app,
+      #app canvas {
+        position: fixed;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .title {
+        position: fixed;
+        left: 1.4rem;
+        bottom: 1.2rem;
+        pointer-events: none;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      }
+      .title h1 {
+        margin: 0;
+        font-size: clamp(1.3rem, 3vw, 2.2rem);
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: 0.02em;
+      }
+      .title p {
+        margin: 0.2rem 0 0;
+        font-size: 0.9rem;
+        opacity: 0.75;
+      }
+      .hint,
+      .skip {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1.4rem;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(10, 16, 40, 0.45);
+        backdrop-filter: blur(6px);
+        font: 0.85rem/1.3 system-ui, sans-serif;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 1.2s;
+      }
+      .hint {
+        opacity: 0;
+      }
+      .hint.show {
+        opacity: 0.9;
+      }
+      .hint.show.used {
+        opacity: 0.35;
+      }
+      .skip.gone {
+        opacity: 0;
+      }
+      @media (max-width: 640px) {
+        .hint,
+        .skip {
+          bottom: 4.6rem;
+          white-space: normal;
+          text-align: center;
+          width: 80vw;
+        }
+      }
+    </style>
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="3" name="Snow globe"></advent-badge>
     <main id="app"></main>
+    <div class="title">
+      <h1>Forchheim im Schnee</h1>
+      <p>Eine Schneekugel aus Oberfranken</p>
+    </div>
+    <div class="skip" id="skip">Klick: Sturm überspringen</div>
+    <div class="hint" id="hint">Maus über die Kugel · klicken &amp; halten · schütteln</div>
   </body>
 </html>
